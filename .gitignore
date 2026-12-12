@@ -8,3 +8,6 @@ coverage/
 !.env.example
 .data/
 uploads/
+
+_backup_*/
+_backup_before_*/
