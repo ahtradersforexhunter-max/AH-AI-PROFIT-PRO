@@ -1,0 +1,8 @@
+{
+  "name": "AH AI PROFIT",
+  "description": "Production AI trading platform powered by AH TRADERS featuring live market feeds, interactive candlestick charting, AI technical analysis, VIP community, trading tools, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

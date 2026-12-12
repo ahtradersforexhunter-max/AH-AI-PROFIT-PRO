@@ -1,0 +1,426 @@
+SMC Playbook
+Detailed strategies for the 1-minute, 5-minute and 15-minute charts: liquidity grab, order block, FVG, plus how stop loss and take profit are placed.
+Read this first: honest expectations
+No strategy gives 99% accuracy. Anyone who promises that is selling something.
+Professional SMC traders usually win 35% to 55% of their trades.
+They make money because their winners are 2 to 4 times bigger than their losers.
+At 1:2 reward:risk you break even at about 34% wins. At 1:3 you break even at 25%.
+A good week can still contain 3 losses in a row. That is normal.
+Your real edge is discipline: same rules, same risk, every trade.
+Risk 0.5% to 1% of your balance per trade. Never more than 2%.
+Stop for the day after 2 losses or 3% down.
+Never double your size to win it back. That is how accounts blow up.
+Run 50 or more trades on a demo account and keep the record in this app before you trust any setup.
+A challenge against another trader is not a reason to force trades. Skipping is a trade decision too.
+Do not trade through news, and do not trade when tired.
+SMC basics in simple words
+Liquidity means clusters of stop-loss and pending orders. Markets move toward them.
+Buy-side liquidity (BSL) sits above highs. Sell-side liquidity (SSL) sits below lows.
+Equal highs or equal lows are strong pools because many traders put stops just beyond them.
+A liquidity grab (sweep, manipulation) is a quick poke beyond a pool, then a close back inside.
+After the poke, the orders of the trapped traders feed the move in the opposite direction.
+A swing high is a candle with lower highs on both sides. A swing low has higher lows on both sides.
+Break of structure (BOS): a candle body closes beyond the last swing in the trend direction.
+Change of character (CHoCH, also called MSS): the first close beyond the last small swing against the trend.
+Displacement: strong candles with large bodies and small wicks. They show real money.
+Order block (OB): the last opposite candle before displacement. A sell OB is the last up candle before the drop.
+Fair value gap (FVG): three candles where candle 1 and candle 3 do not overlap. Price often returns to fill part of it.
+Mean threshold: the 50% level of an OB or FVG. A good limit entry.
+Premium and discount: above 50% of the dealing range is premium (sell area), below is discount (buy area).
+The dealing range runs from the last major swing low to the last major swing high.
+Killzones: the London open and the New York open, where most fake and real moves start.
+Judas swing: the first move after the open is often a fake in the wrong direction.
+Inducement: a small minor high or low that tempts traders before the real move.
+Mitigation: price returning to an OB to fill orders. A mitigated OB is weaker.
+Imbalance plus liquidity is the best place to look for entries.
+Always ask three questions: where is the liquidity, who is trapped, where will they get out.
+This app marks only the grab, the CHoCH line, the OB, the FVG, the entry zone, the stop and the targets.
+If a marking looks wrong, trust your own chart and skip the trade.
+1-Minute strategy (99 lines)
+1. Prepare before the session
+Open the 5-minute and 15-minute charts first. Mark the previous day high and low, and the previous week high and low.
+Mark the Asia session high and low and the high and low of the last London session.
+Mark equal highs and equal lows. These are the liquidity pools the market likes to take.
+Mark the last clear swing high and swing low on the higher timeframe.
+Write the bias in one line: bullish, bearish or no bias.
+Bullish bias means higher highs and higher lows, with price closing above the last swing high.
+Bearish bias means lower highs and lower lows, with price closing below the last swing low.
+No bias means price is chopping between two levels. On those days trade less or not at all.
+Draw the dealing range from the last major swing low to the last major swing high and mark its 50% line.
+Above 50% is premium: look for sells. Below 50% is discount: look for buys.
+Check the news calendar. Do not hold a trade through high-impact news.
+Check the time. Trade only inside your window: the London open (about 07:00 to 10:00 UTC) and the New York open (about 12:30 to 15:30 UTC).
+2. Setup A: liquidity grab, then reversal
+Wait for price to run above an obvious high (buy-side liquidity) or below an obvious low (sell-side liquidity).
+A real grab has a wick beyond the level and a candle that closes back inside the old range.
+Equal highs or equal lows that get swept are stronger than a single high or low.
+The grab should happen at or near a level from the 5-minute and 15-minute charts, not in the middle of nowhere.
+After a high is swept you look for sells. After a low is swept you look for buys.
+Do not enter on the sweep candle itself. The sweep only shows where traders got trapped.
+Next, wait for a change of character (CHoCH): a candle body closes beyond the last small swing low (for sells) or swing high (for buys).
+The break must be strong: a displacement candle with a large body and small wicks, ideally leaving a fair value gap.
+If the break is weak or slow, the move may just be a continuation. Skip it.
+Mark the order block: the last up candle before the sell-off (for sells), or the last down candle before the rally (for buys).
+Mark the fair value gap: three candles where candle 1 and candle 3 do not overlap.
+The best entry zone is where the order block and the fair value gap overlap.
+If they do not overlap, use the order block, or the 50% level of the fair value gap.
+Place a limit order inside the zone. Do not chase price after it leaves the zone.
+If price leaves without touching the zone, the setup is missed. Wait for a new one.
+If a candle body closes through the whole zone against you, the setup is invalid.
+3. Setup B: break of structure and pullback
+Use this when there is no sweep but the trend is clear.
+In an uptrend look for a candle that closes above the last swing high (BOS).
+Mark the origin of that move: the swing low where the push began.
+Mark the order block and any fair value gap inside the push.
+Wait for price to pull back into the zone. Buy there with a limit order.
+Keep the stop below the origin or below the order block, with a small buffer.
+Target the high of the push first, then the next liquidity above it.
+In a downtrend do the exact mirror.
+Do not buy a pullback that has already filled more than 79% of the push.
+Skip it if the push was made of small overlapping candles. Weak pushes fail often.
+4. Entry rules
+Enter only after the structure break (CHoCH or BOS), never before it.
+Entry is a limit order inside the zone. Aim for the 50% level of the zone.
+Optional: wait for a small candle on the 30-second chart or live ticks to reject the zone, then enter at market. This costs a little price but filters bad taps.
+Do not enter if the spread is wider than 1 pip on majors.
+One setup, one entry. No adding to losers.
+Write down entry, stop, target and reason before you press the button.
+5. Stop loss: how professionals place it
+The stop goes where the idea is proven wrong, not where the loss feels comfortable.
+For sells: above the sweep high or above the order block high, whichever is higher, plus a buffer.
+For buys: below the sweep low or below the order block low, whichever is lower, minus a buffer.
+Buffer for this timeframe: 0.5 to 1 pip (crypto: about 0.05%). It keeps normal spread and wicks from taking you out.
+Typical stop here: 3 to 8 pips in forex, or 0.08% to 0.25% in crypto. If the stop must be much larger, skip the trade or wait for a better zone.
+Never move the stop further away. Moving it to break-even after the first target is fine.
+A stop that is too tight just donates money. A stop that is too wide ruins the reward:risk.
+Size the position from the stop: risk amount divided by stop distance. Never the other way round.
+6. Take profit: how professionals place it
+Targets sit at the next liquidity: the opposite swing, equal lows or highs, or the previous session high or low.
+Target 1 is the nearest liquidity that gives at least 1R.
+Target 2 is the next liquidity that gives at least 1.5R.
+Take 50% off at target 1, move the stop to break-even, and let the rest run to target 2.
+Stop a little short of a level. Orders often fill just before it and price turns.
+If no liquidity target gives 1.5R, do not take the trade.
+Typical target here: 8 to 25 pips in forex, or 0.25% to 0.8% in crypto.
+Do not hope for more than the structure shows. Close the trade at the target.
+7. Trade management
+After entry do nothing for the first candle. Let the trade breathe.
+If price reaches 1R, consider moving the stop to break-even.
+If price closes beyond the zone against you before reaching 1R, close early. The idea failed.
+Set alerts at the target and the stop. Do not stare at the chart.
+Time stop: if nothing happens within 3 to 20 minutes, close at market.
+Never re-enter right after a stop-out. Wait for a fresh setup.
+Maximum number of trades: 2 per session.
+8. When NOT to trade
+Choppy candles flipping colour inside a tight range.
+Price in the middle of the range with no clear liquidity near.
+Right before or during high-impact news.
+After 2 losses in a row. Stop for the day.
+Late in the session when volume dies.
+When you are angry, tired, or trying to win money back.
+When the setup is not on your checklist.
+9. Common mistakes
+Entering on the sweep candle.
+Entering on a weak CHoCH with no displacement.
+Marking too many zones. One clean zone is enough.
+Moving the stop because you hope.
+Treating every sweep as a reversal. Sometimes it is a real breakout.
+Using too much leverage.
+Ignoring the bias from the 5-minute and 15-minute charts.
+10. Example walk-through (sell)
+Price spikes above the Asia high, then a candle closes back below it. That is the grab.
+A big red candle then breaks the last small low and leaves a gap. That is the CHoCH and the FVG.
+The last green candle before that fall is the order block.
+You place a sell limit at the middle of the zone, the stop above the spike high, and the target at the previous low.
+After price moves 1R in your favour, take half off and move the stop to break-even.
+The rest runs to target 2, or closes at the time stop. Write the result in R.
+11. Only for the 1-minute chart
+On the 1-minute chart almost every small high gets swept. Only trade grabs of 5-minute or 15-minute highs and lows.
+Confirm the bias on the 5-minute chart before every trade. Never fight it.
+Trade only the first 2 hours of London or New York. After that, 1-minute moves turn into noise.
+Use limit orders. Market orders on the 1-minute chart lose a lot to spread and slippage.
+A good 1-minute trade starts working within 1 to 3 candles. If it drags past 10 candles, close it.
+Avoid the rollover hour (about 21:00 to 23:00 UTC). Spreads explode.
+A 1-minute CHoCH should come with 2 or 3 strong candles in one direction, not one lonely candle.
+Do not trade the 2 minutes around the open and the 5 minutes around news.
+Your mind tires fast on 1 minute. Stop after 2 trades or 1 hour on screen.
+Keep your order screen ready before the setup forms. Scalping needs fast execution.
+Crypto 1-minute: wicks are huge. Use the bigger crypto stop buffer and half size.
+Taking partial profit at 1R is normal on this timeframe.
+5-Minute strategy (99 lines)
+1. Prepare before the session
+Open the 1-hour and 15-minute charts first. Mark the previous day high and low, and the previous week high and low.
+Mark the Asia session high and low and the high and low of the last London session.
+Mark equal highs and equal lows. These are the liquidity pools the market likes to take.
+Mark the last clear swing high and swing low on the higher timeframe.
+Write the bias in one line: bullish, bearish or no bias.
+Bullish bias means higher highs and higher lows, with price closing above the last swing high.
+Bearish bias means lower highs and lower lows, with price closing below the last swing low.
+No bias means price is chopping between two levels. On those days trade less or not at all.
+Draw the dealing range from the last major swing low to the last major swing high and mark its 50% line.
+Above 50% is premium: look for sells. Below 50% is discount: look for buys.
+Check the news calendar. Do not hold a trade through high-impact news.
+Check the time. Trade only inside your window: the same London and New York windows, plus the first hour after each open.
+2. Setup A: liquidity grab, then reversal
+Wait for price to run above an obvious high (buy-side liquidity) or below an obvious low (sell-side liquidity).
+A real grab has a wick beyond the level and a candle that closes back inside the old range.
+Equal highs or equal lows that get swept are stronger than a single high or low.
+The grab should happen at or near a level from the 1-hour and 15-minute charts, not in the middle of nowhere.
+After a high is swept you look for sells. After a low is swept you look for buys.
+Do not enter on the sweep candle itself. The sweep only shows where traders got trapped.
+Next, wait for a change of character (CHoCH): a candle body closes beyond the last small swing low (for sells) or swing high (for buys).
+The break must be strong: a displacement candle with a large body and small wicks, ideally leaving a fair value gap.
+If the break is weak or slow, the move may just be a continuation. Skip it.
+Mark the order block: the last up candle before the sell-off (for sells), or the last down candle before the rally (for buys).
+Mark the fair value gap: three candles where candle 1 and candle 3 do not overlap.
+The best entry zone is where the order block and the fair value gap overlap.
+If they do not overlap, use the order block, or the 50% level of the fair value gap.
+Place a limit order inside the zone. Do not chase price after it leaves the zone.
+If price leaves without touching the zone, the setup is missed. Wait for a new one.
+If a candle body closes through the whole zone against you, the setup is invalid.
+3. Setup B: break of structure and pullback
+Use this when there is no sweep but the trend is clear.
+In an uptrend look for a candle that closes above the last swing high (BOS).
+Mark the origin of that move: the swing low where the push began.
+Mark the order block and any fair value gap inside the push.
+Wait for price to pull back into the zone. Buy there with a limit order.
+Keep the stop below the origin or below the order block, with a small buffer.
+Target the high of the push first, then the next liquidity above it.
+In a downtrend do the exact mirror.
+Do not buy a pullback that has already filled more than 79% of the push.
+Skip it if the push was made of small overlapping candles. Weak pushes fail often.
+4. Entry rules
+Enter only after the structure break (CHoCH or BOS), never before it.
+Entry is a limit order inside the zone. Aim for the 50% level of the zone.
+Optional: wait for a small candle on the 1-minute chart to reject the zone, then enter at market. This costs a little price but filters bad taps.
+Do not enter if the spread is wider than 1.5 pips on majors.
+One setup, one entry. No adding to losers.
+Write down entry, stop, target and reason before you press the button.
+5. Stop loss: how professionals place it
+The stop goes where the idea is proven wrong, not where the loss feels comfortable.
+For sells: above the sweep high or above the order block high, whichever is higher, plus a buffer.
+For buys: below the sweep low or below the order block low, whichever is lower, minus a buffer.
+Buffer for this timeframe: 1 to 2 pips (crypto: about 0.1%). It keeps normal spread and wicks from taking you out.
+Typical stop here: 8 to 20 pips in forex, or 0.2% to 0.6% in crypto. If the stop must be much larger, skip the trade or wait for a better zone.
+Never move the stop further away. Moving it to break-even after the first target is fine.
+A stop that is too tight just donates money. A stop that is too wide ruins the reward:risk.
+Size the position from the stop: risk amount divided by stop distance. Never the other way round.
+6. Take profit: how professionals place it
+Targets sit at the next liquidity: the opposite swing, equal lows or highs, or the previous session high or low.
+Target 1 is the nearest liquidity that gives at least 1R.
+Target 2 is the next liquidity that gives at least 2R.
+Take 50% off at target 1, move the stop to break-even, and let the rest run to target 2.
+Stop a little short of a level. Orders often fill just before it and price turns.
+If no liquidity target gives 2R, do not take the trade.
+Typical target here: 20 to 70 pips in forex, or 0.6% to 2% in crypto.
+Do not hope for more than the structure shows. Close the trade at the target.
+7. Trade management
+After entry do nothing for the first candle. Let the trade breathe.
+If price reaches 1R, consider moving the stop to break-even.
+If price closes beyond the zone against you before reaching 1R, close early. The idea failed.
+Set alerts at the target and the stop. Do not stare at the chart.
+Time stop: if nothing happens within 20 to 90 minutes, close at market.
+Never re-enter right after a stop-out. Wait for a fresh setup.
+Maximum number of trades: 3 per day.
+8. When NOT to trade
+Choppy candles flipping colour inside a tight range.
+Price in the middle of the range with no clear liquidity near.
+Right before or during high-impact news.
+After 2 losses in a row. Stop for the day.
+Late in the session when volume dies.
+When you are angry, tired, or trying to win money back.
+When the setup is not on your checklist.
+9. Common mistakes
+Entering on the sweep candle.
+Entering on a weak CHoCH with no displacement.
+Marking too many zones. One clean zone is enough.
+Moving the stop because you hope.
+Treating every sweep as a reversal. Sometimes it is a real breakout.
+Using too much leverage.
+Ignoring the bias from the 1-hour and 15-minute charts.
+10. Example walk-through (sell)
+Price spikes above the Asia high, then a candle closes back below it. That is the grab.
+A big red candle then breaks the last small low and leaves a gap. That is the CHoCH and the FVG.
+The last green candle before that fall is the order block.
+You place a sell limit at the middle of the zone, the stop above the spike high, and the target at the previous low.
+After price moves 1R in your favour, take half off and move the stop to break-even.
+The rest runs to target 2, or closes at the time stop. Write the result in R.
+11. Only for the 5-minute chart
+The 5-minute chart is the balanced timeframe for SMC: enough detail, less noise.
+Bias from the 1-hour chart, zone from the 15-minute chart, entry from the 5-minute chart.
+Look for a grab of the Asia high or low, or of the previous hour high or low.
+Equal highs and lows on 5 minutes are very reliable pools. Mark them as soon as they form.
+Many good setups come 30 to 60 minutes after the London open (the Judas swing: the first move is a fake).
+Use the 1-minute chart only to fine-tune the entry inside the 5-minute zone.
+Close before major news. Do not hold through it.
+If the setup forms outside the session, halve the size or skip.
+A 5-minute order block stays valid until a candle body closes through it.
+Take at most 3 setups per day, and only the clean ones.
+Journal every trade with a screenshot of the zone.
+Crypto 5-minute: weekends have thin volume and fake moves are common.
+15-Minute strategy (99 lines)
+1. Prepare before the session
+Open the 4-hour and 1-hour charts first. Mark the previous day high and low, and the previous week high and low.
+Mark the Asia session high and low and the high and low of the last London session.
+Mark equal highs and equal lows. These are the liquidity pools the market likes to take.
+Mark the last clear swing high and swing low on the higher timeframe.
+Write the bias in one line: bullish, bearish or no bias.
+Bullish bias means higher highs and higher lows, with price closing above the last swing high.
+Bearish bias means lower highs and lower lows, with price closing below the last swing low.
+No bias means price is chopping between two levels. On those days trade less or not at all.
+Draw the dealing range from the last major swing low to the last major swing high and mark its 50% line.
+Above 50% is premium: look for sells. Below 50% is discount: look for buys.
+Check the news calendar. Do not hold a trade through high-impact news.
+Check the time. Trade only inside your window: the London and New York sessions (avoid the quiet Asia hours unless you trade JPY or AUD pairs).
+2. Setup A: liquidity grab, then reversal
+Wait for price to run above an obvious high (buy-side liquidity) or below an obvious low (sell-side liquidity).
+A real grab has a wick beyond the level and a candle that closes back inside the old range.
+Equal highs or equal lows that get swept are stronger than a single high or low.
+The grab should happen at or near a level from the 4-hour and 1-hour charts, not in the middle of nowhere.
+After a high is swept you look for sells. After a low is swept you look for buys.
+Do not enter on the sweep candle itself. The sweep only shows where traders got trapped.
+Next, wait for a change of character (CHoCH): a candle body closes beyond the last small swing low (for sells) or swing high (for buys).
+The break must be strong: a displacement candle with a large body and small wicks, ideally leaving a fair value gap.
+If the break is weak or slow, the move may just be a continuation. Skip it.
+Mark the order block: the last up candle before the sell-off (for sells), or the last down candle before the rally (for buys).
+Mark the fair value gap: three candles where candle 1 and candle 3 do not overlap.
+The best entry zone is where the order block and the fair value gap overlap.
+If they do not overlap, use the order block, or the 50% level of the fair value gap.
+Place a limit order inside the zone. Do not chase price after it leaves the zone.
+If price leaves without touching the zone, the setup is missed. Wait for a new one.
+If a candle body closes through the whole zone against you, the setup is invalid.
+3. Setup B: break of structure and pullback
+Use this when there is no sweep but the trend is clear.
+In an uptrend look for a candle that closes above the last swing high (BOS).
+Mark the origin of that move: the swing low where the push began.
+Mark the order block and any fair value gap inside the push.
+Wait for price to pull back into the zone. Buy there with a limit order.
+Keep the stop below the origin or below the order block, with a small buffer.
+Target the high of the push first, then the next liquidity above it.
+In a downtrend do the exact mirror.
+Do not buy a pullback that has already filled more than 79% of the push.
+Skip it if the push was made of small overlapping candles. Weak pushes fail often.
+4. Entry rules
+Enter only after the structure break (CHoCH or BOS), never before it.
+Entry is a limit order inside the zone. Aim for the 50% level of the zone.
+Optional: wait for a small candle on the 5-minute chart to reject the zone, then enter at market. This costs a little price but filters bad taps.
+Do not enter if the spread is wider than 2 pips.
+One setup, one entry. No adding to losers.
+Write down entry, stop, target and reason before you press the button.
+5. Stop loss: how professionals place it
+The stop goes where the idea is proven wrong, not where the loss feels comfortable.
+For sells: above the sweep high or above the order block high, whichever is higher, plus a buffer.
+For buys: below the sweep low or below the order block low, whichever is lower, minus a buffer.
+Buffer for this timeframe: 2 to 4 pips (crypto: about 0.2%). It keeps normal spread and wicks from taking you out.
+Typical stop here: 15 to 35 pips in forex, or 0.4% to 1.2% in crypto. If the stop must be much larger, skip the trade or wait for a better zone.
+Never move the stop further away. Moving it to break-even after the first target is fine.
+A stop that is too tight just donates money. A stop that is too wide ruins the reward:risk.
+Size the position from the stop: risk amount divided by stop distance. Never the other way round.
+6. Take profit: how professionals place it
+Targets sit at the next liquidity: the opposite swing, equal lows or highs, or the previous session high or low.
+Target 1 is the nearest liquidity that gives at least 1R.
+Target 2 is the next liquidity that gives at least 2R.
+Take 50% off at target 1, move the stop to break-even, and let the rest run to target 2.
+Stop a little short of a level. Orders often fill just before it and price turns.
+If no liquidity target gives 2R, do not take the trade.
+Typical target here: 40 to 150 pips in forex, or 1.2% to 4% in crypto.
+Do not hope for more than the structure shows. Close the trade at the target.
+7. Trade management
+After entry do nothing for the first candle. Let the trade breathe.
+If price reaches 1R, consider moving the stop to break-even.
+If price closes beyond the zone against you before reaching 1R, close early. The idea failed.
+Set alerts at the target and the stop. Do not stare at the chart.
+Time stop: if nothing happens within 2 to 8 hours, close at market.
+Never re-enter right after a stop-out. Wait for a fresh setup.
+Maximum number of trades: 2 per day.
+8. When NOT to trade
+Choppy candles flipping colour inside a tight range.
+Price in the middle of the range with no clear liquidity near.
+Right before or during high-impact news.
+After 2 losses in a row. Stop for the day.
+Late in the session when volume dies.
+When you are angry, tired, or trying to win money back.
+When the setup is not on your checklist.
+9. Common mistakes
+Entering on the sweep candle.
+Entering on a weak CHoCH with no displacement.
+Marking too many zones. One clean zone is enough.
+Moving the stop because you hope.
+Treating every sweep as a reversal. Sometimes it is a real breakout.
+Using too much leverage.
+Ignoring the bias from the 4-hour and 1-hour charts.
+10. Example walk-through (sell)
+Price spikes above the Asia high, then a candle closes back below it. That is the grab.
+A big red candle then breaks the last small low and leaves a gap. That is the CHoCH and the FVG.
+The last green candle before that fall is the order block.
+You place a sell limit at the middle of the zone, the stop above the spike high, and the target at the previous low.
+After price moves 1R in your favour, take half off and move the stop to break-even.
+The rest runs to target 2, or closes at the time stop. Write the result in R.
+11. Only for the 15-minute chart
+15-minute trades are slower and cleaner. They suit people who cannot watch the screen all day.
+Bias from the 4-hour chart. Use the daily high and low as the big liquidity pools.
+Look for the London or New York session high or low being swept.
+Zones are larger here. Entering at the 50% of the order block improves reward:risk.
+Use limit orders and alerts. There is no need to stare at the chart.
+Close any trade that has not reached its target by the end of the New York session.
+Do not open new trades on Friday after 15:00 UTC. Weekend gaps and thin liquidity.
+After a win at target 2, stop for the session. Do not give it back.
+Weekly plan: pick 1 or 2 pairs, mark levels on Sunday, trade only those.
+Crypto 15-minute: trade with the 4-hour trend. Go counter-trend only at the daily high or low.
+Use a 1-hour fair value gap as extra confluence for the zone.
+Check the news calendar the evening before and plan around it.
+Crypto: Forex Handcuffed Trade (impulse leg and OTE pullback)
+This is a different concept from Forex SMC: an impulse leg followed by a pullback entry.
+Find a strong leg: at least 3 average candle-ranges in size and at least 4 candles long.
+A good leg has big bodies, small wicks, and leaves at least one fair value gap.
+Wait for a pullback into the OTE band: 62% to 79% of the leg.
+The best entry is about 70.5%, the middle of the band.
+The stop sits just beyond the 90% level of the leg, plus a small buffer.
+If price closes beyond 90%, the leg has failed. Leave.
+Target 1 is the end of the leg. Take half profit there and move the stop to break-even.
+Target 2 is the 1.27 extension. Target 3 is the 1.62 extension.
+You need at least 2:1 to target 2, or you skip.
+Prefer legs in the direction of the higher-timeframe trend.
+Skip legs made in thin weekend hours unless the volume is clear.
+Crypto wicks are bigger than forex wicks. The buffer is bigger and the size should be smaller.
+Do not trade a pullback that is one huge candle. Prefer slow overlapping pullbacks.
+Any pair works: BTC, ETH, SOL, BNB, XRP and others. The chart only needs candles you can read.
+News and funding changes can break the pattern. Check them before big trades.
+Use the same 1% risk. Do not use high leverage just because you can.
+Crypto trades 24/7, so set alerts instead of watching the screen all night.
+Journal each trade: leg size, how deep the pullback was, and the result in R.
+How the industry places SL, TP and size
+A stop loss is the price where your idea is proven wrong. It is not a number you can afford to lose.
+Place stops beyond structure: the sweep high or low, the order block edge, or the origin of the leg.
+Add a buffer so spread and wicks do not take you out.
+Never move a stop further away. Moving it to break-even after 1R is fine.
+Position size = (balance x risk %) divided by (stop distance x value of one pip).
+Example: balance 1000, risk 1% = 10. If the stop is 10 pips and one pip is worth 1 per lot unit, size = 10 / (10 x 1) = 1 unit.
+Take profit at liquidity: the opposite swing, equal highs or lows, or the previous session or day high or low.
+Target 1 should give at least 1R. The main target should give the minimum reward:risk of the timeframe.
+Scale out: 50% at target 1, stop to break-even, the rest to target 2.
+Funds think in R multiples, not in money. 1R is your initial risk.
+A +3R trade earns three times what a losing trade costs.
+Track your results in R. It makes bad and good weeks easy to compare.
+Stop a little short of a level. Orders often fill just before it.
+If an opposite order block sits between entry and target, take profit before it.
+Never risk more on a trade because you feel sure. Confidence is not data.
+Daily loss limit: 2% to 3%. Weekly: about 6%. When it is hit, stop.
+Correlated pairs count as one trade (for example EURUSD and GBPUSD).
+Avoid holding trades over the weekend.
+Check the economic calendar the evening before.
+Pre-trade checklist and journal
+Is the market open and am I inside my session window?
+What is the bias on the higher timeframe?
+Which liquidity was grabbed?
+Is there a CHoCH with displacement?
+Where are the order block and the FVG?
+Is the entry in discount (for buys) or premium (for sells)?
+Where is the stop and why is it there?
+Where are target 1 and target 2? Is the reward:risk at least the minimum?
+Is there news in the next 2 hours?
+Is my risk 1% or less?
+Have I already had 2 losses today?
+Can I explain this trade in two sentences?
+If any answer is no, skip the trade.
+Journal: save a screenshot, the entry, stop, target, the result in R, and one thing you did right and one thing to fix.

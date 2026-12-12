@@ -1,0 +1,43 @@
+{
+  "packageId": "com.ahtraders.ahtrading",
+  "host": "ais-pre-wqdslayysk3yuqjkwreg6r-249258541100.asia-southeast1.run.app",
+  "name": "AH TRADING",
+  "launcherName": "AH TRADING",
+  "display": "standalone",
+  "themeColor": "#080808",
+  "themeColorDark": "#080808",
+  "navigationColor": "#0D0D0D",
+  "navigationColorDark": "#0D0D0D",
+  "navigationDividerColor": "#302719",
+  "navigationDividerColorDark": "#302719",
+  "backgroundColor": "#050505",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-wqdslayysk3yuqjkwreg6r-249258541100.asia-southeast1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-wqdslayysk3yuqjkwreg6r-249258541100.asia-southeast1.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "ahtrading"
+  },
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-wqdslayysk3yuqjkwreg6r-249258541100.asia-southeast1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ais-pre-wqdslayysk3yuqjkwreg6r-249258541100.asia-southeast1.run.app/",
+  "minSdkVersion": 24,
+  "orientation": "default"
+}

@@ -1,0 +1,38 @@
+﻿appId: com.ahtraders.desktop
+productName: AH TRADING
+directories:
+  output: desktop/dist
+  buildResources: desktop
+files:
+  - desktop/main.cjs
+  - desktop/preload.cjs
+  - "!desktop/dist/**"
+extraResources:
+  - from: .
+    to: .
+    filter:
+      - "**/*"
+      - "!desktop/**"
+      - "!.git/**"
+      - "!**/node_modules/.cache/**"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AH TRADING
+  uninstallDisplayName: AH TRADING
+  artifactName: "AH TRADING Setup.exe"
+portable:
+  artifactName: "AH TRADING Portable.exe"

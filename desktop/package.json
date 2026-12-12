@@ -1,0 +1,22 @@
+{
+  "name": "ah-trading-desktop",
+  "productName": "AH TRADING",
+  "version": "1.0.0",
+  "description": "AH TRADING — Institutional Crypto, Forex & XAUUSD Terminal Desktop Application",
+  "author": "AH TRADERS",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "prepare:bundle": "node prepare-bundle.mjs",
+    "pack": "npm run prepare:bundle && electron-builder --dir --config electron-builder.yml",
+    "build:win": "npm run prepare:bundle && electron-builder --win --x64 --config electron-builder.yml"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  }
+}

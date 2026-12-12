@@ -1,0 +1,399 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'ahsanhayatbhadroo@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'vipStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'vipStatus', 'vipPlan', 'vipExpiresAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.vipStatus in ['none', 'pending', 'active', 'muted', 'blocked', 'expired']
+        && (!('vipPlan' in data) || (data.vipPlan is string && data.vipPlan.size() <= 40))
+        && (!('vipExpiresAt' in data) || (data.vipExpiresAt is string && data.vipExpiresAt.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTradeSignal(data) {
+      return data.keys().hasAll([
+          'tradeCode', 'version', 'ownerId', 'symbol', 'direction', 'timeframe',
+          'entry', 'stopLoss', 'tp1', 'tp2', 'tp3', 'riskReward', 'status',
+          'analysisSummary', 'invalidationCondition', 'dataSource', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'tradeCode', 'version', 'ownerId', 'symbol', 'direction', 'timeframe',
+          'entry', 'stopLoss', 'tp1', 'tp2', 'tp3', 'riskReward', 'status',
+          'confirmationStatus', 'entryCandleTime', 'candleClosingPrice', 'candleConfirmationType',
+          'slDistanceText', 'entryTimeframe', 'higherTimeframeBias', 'reasonForEntry', 'reasonForStopLoss',
+          'analysisSummary', 'invalidationCondition', 'dataSource', 'createdAt', 'updatedAt'
+        ])
+        && data.tradeCode is string && data.tradeCode.size() >= 4 && data.tradeCode.size() <= 40
+        && data.version is int && data.version >= 1
+        && isValidId(data.ownerId)
+        && data.symbol is string && data.symbol.size() >= 2 && data.symbol.size() <= 20
+        && data.direction in ['LONG', 'SHORT', 'NO_TRADE']
+        && data.timeframe is string && data.timeframe.size() >= 1 && data.timeframe.size() <= 10
+        && data.entry is number
+        && data.stopLoss is number
+        && data.tp1 is number
+        && data.tp2 is number
+        && data.tp3 is number
+        && data.riskReward is number
+        && data.status in ['ACTIVE', 'TP1_HIT', 'TP2_HIT', 'TP3_HIT', 'SL_HIT', 'INVALIDATED', 'CLOSED']
+        && (!('confirmationStatus' in data) || data.confirmationStatus in ['CONFIRMED BUY', 'CONFIRMED SELL', 'WAITING FOR CANDLE CLOSE', 'NO_TRADE'])
+        && (!('entryCandleTime' in data) || (data.entryCandleTime is string && data.entryCandleTime.size() <= 80))
+        && (!('candleClosingPrice' in data) || data.candleClosingPrice is number)
+        && (!('candleConfirmationType' in data) || (data.candleConfirmationType is string && data.candleConfirmationType.size() <= 140))
+        && (!('slDistanceText' in data) || (data.slDistanceText is string && data.slDistanceText.size() <= 40))
+        && (!('entryTimeframe' in data) || (data.entryTimeframe is string && data.entryTimeframe.size() <= 40))
+        && (!('higherTimeframeBias' in data) || (data.higherTimeframeBias is string && data.higherTimeframeBias.size() <= 160))
+        && (!('reasonForEntry' in data) || (data.reasonForEntry is string && data.reasonForEntry.size() <= 1200))
+        && (!('reasonForStopLoss' in data) || (data.reasonForStopLoss is string && data.reasonForStopLoss.size() <= 800))
+        && data.analysisSummary is string && data.analysisSummary.size() >= 1 && data.analysisSummary.size() <= 4000
+        && data.invalidationCondition is string && data.invalidationCondition.size() >= 1 && data.invalidationCondition.size() <= 800
+        && data.dataSource is string && data.dataSource.size() >= 1 && data.dataSource.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJournalEntry(data) {
+      return data.keys().hasAll([
+          'ownerId', 'symbol', 'direction', 'entryPrice', 'exitPrice',
+          'lotSize', 'pnl', 'rMultiple', 'outcome', 'timeframe', 'tradeDate', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'symbol', 'direction', 'entryPrice', 'exitPrice',
+          'lotSize', 'pnl', 'rMultiple', 'outcome', 'timeframe', 'setupTag', 'notes', 'tradeDate', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.symbol is string && data.symbol.size() >= 2 && data.symbol.size() <= 20
+        && data.direction in ['LONG', 'SHORT']
+        && data.entryPrice is number
+        && data.exitPrice is number
+        && data.lotSize is number
+        && data.pnl is number
+        && data.rMultiple is number
+        && data.outcome in ['WIN', 'LOSS', 'BREAKEVEN', 'OPEN']
+        && data.timeframe is string && data.timeframe.size() >= 1 && data.timeframe.size() <= 10
+        && (!('setupTag' in data) || (data.setupTag is string && data.setupTag.size() <= 80))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && data.tradeDate is string && data.tradeDate.size() >= 8 && data.tradeDate.size() <= 32
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPriceAlert(data) {
+      return data.keys().hasAll(['ownerId', 'symbol', 'condition', 'targetPrice', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'symbol', 'condition', 'targetPrice', 'status', 'note', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.symbol is string && data.symbol.size() >= 2 && data.symbol.size() <= 20
+        && data.condition in ['ABOVE', 'BELOW']
+        && data.targetPrice is number
+        && data.status in ['ACTIVE', 'TRIGGERED', 'CANCELLED']
+        && (!('note' in data) || (data.note is string && data.note.size() <= 240))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChartLayout(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'symbol', 'timeframe', 'indicatorsJson', 'drawingsJson', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'symbol', 'timeframe', 'indicatorsJson', 'drawingsJson', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 60
+        && data.symbol is string && data.symbol.size() >= 2 && data.symbol.size() <= 20
+        && data.timeframe is string && data.timeframe.size() >= 1 && data.timeframe.size() <= 10
+        && data.indicatorsJson is string && data.indicatorsJson.size() <= 2000
+        && data.drawingsJson is string && data.drawingsJson.size() <= 16000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVipMembership(data) {
+      return data.keys().hasAll(['uid', 'plan', 'amountUsd', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'plan', 'amountUsd', 'status', 'paymentRef', 'expiresAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.plan in ['MONTHLY_VIP', 'QUARTERLY_VIP', 'LIFETIME_VIP']
+        && data.amountUsd is number && data.amountUsd >= 0
+        && data.status in ['pending', 'active', 'expired', 'rejected']
+        && (!('paymentRef' in data) || (data.paymentRef is string && data.paymentRef.size() <= 120))
+        && (!('expiresAt' in data) || (data.expiresAt is string && data.expiresAt.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVipMessage(data) {
+      return data.keys().hasAll(['senderId', 'senderName', 'text', 'mediaType', 'pinned', 'reactionsCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['senderId', 'senderName', 'text', 'mediaUrl', 'mediaType', 'replyToId', 'pinned', 'reactionsCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.senderId)
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 80
+        && data.text is string && data.text.size() <= 2000
+        && (!('mediaUrl' in data) || (data.mediaUrl is string && data.mediaUrl.size() <= 500))
+        && data.mediaType in ['none', 'image', 'video']
+        && (!('replyToId' in data) || (data.replyToId is string && data.replyToId.size() <= 128))
+        && data.pinned is bool
+        && data.reactionsCount is int && data.reactionsCount >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['actorId', 'action', 'target', 'details', 'createdAt'])
+        && data.keys().hasOnly(['actorId', 'action', 'target', 'details', 'createdAt'])
+        && isValidId(data.actorId)
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.target is string && data.target.size() >= 1 && data.target.size() <= 128
+        && data.details is string && data.details.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(adminId) && isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && (isOwner(userId) || isAdmin())
+        && (incoming().vipStatus == 'none' || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /private/info {
+        allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming())
+          && incoming().uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified()
+          && isValidId(userId)
+          && (isOwner(userId) || isAdmin())
+          && isValidUserPrivateInfo(incoming())
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+        allow delete: if isValidId(userId) && isAdmin();
+      }
+    }
+
+    match /tradeSignals/{signalId} {
+      allow get: if isValidId(signalId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(signalId)
+        && isValidTradeSignal(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(signalId)
+        && isValidTradeSignal(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid
+            && existing().status != 'CLOSED'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'version', 'updatedAt']))
+        );
+      allow delete: if isValidId(signalId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /journalEntries/{entryId} {
+      allow get: if isValidId(entryId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(entryId)
+        && isValidJournalEntry(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(entryId)
+        && isValidJournalEntry(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['exitPrice', 'pnl', 'rMultiple', 'outcome', 'notes', 'setupTag', 'updatedAt']))
+        );
+      allow delete: if isValidId(entryId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /priceAlerts/{alertId} {
+      allow get: if isValidId(alertId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(alertId)
+        && isValidPriceAlert(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'ACTIVE'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(alertId)
+        && isValidPriceAlert(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid
+            && existing().status != 'TRIGGERED'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'targetPrice', 'note', 'updatedAt']))
+        );
+      allow delete: if isValidId(alertId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /chartLayouts/{layoutId} {
+      allow get: if isValidId(layoutId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(layoutId)
+        && isValidChartLayout(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(layoutId)
+        && isValidChartLayout(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'symbol', 'timeframe', 'indicatorsJson', 'drawingsJson', 'updatedAt']))
+        );
+      allow delete: if isValidId(layoutId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /vipMemberships/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidVipMembership(incoming())
+        && incoming().uid == userId
+        && (isOwner(userId) || isAdmin())
+        && (incoming().status == 'pending' || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidVipMembership(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'rejected'
+        && isAdmin();
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /vipMessages/{messageId} {
+      allow get: if isValidId(messageId) && isSignedIn();
+      allow list: if isSignedIn() && resource.data.senderId is string;
+      allow create: if isVerified()
+        && isValidId(messageId)
+        && isValidVipMessage(incoming())
+        && incoming().senderId == request.auth.uid
+        && incoming().pinned == false
+        && incoming().reactionsCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.vipStatus == 'active'
+        );
+      allow update: if isVerified()
+        && isValidId(messageId)
+        && isValidVipMessage(incoming())
+        && incoming().senderId == existing().senderId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['reactionsCount', 'updatedAt'])
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.vipStatus == 'active')
+        );
+      allow delete: if isValidId(messageId) && isSignedIn() && (existing().senderId == request.auth.uid || isAdmin());
+    }
+
+    match /auditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId)
+        && isAdmin()
+        && isValidAuditLog(incoming())
+        && incoming().actorId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
